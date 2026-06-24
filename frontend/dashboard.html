@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <h2>TaskFlow.</h2>
+        </div>
+        <ul class="nav-links">
+            <li class="active"><a href="dashboard.html">Dashboard</a></li>
+            <li id="adminLink" style="display: none;"><a href="admin.html">Admin Panel</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="theme-toggle-sidebar">
+                <button id="themeToggleBtn" aria-label="Toggle dark mode">🌙 Theme</button>
+            </div>
+            <div class="user-info">
+                <span id="userNameDisplay">User</span>
+                <button id="logoutBtn" class="btn btn-secondary btn-small">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Welcome back, here's your overview.</p>
+            </div>
+            <button id="createTaskBtn" class="btn btn-primary">+ New Task</button>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasksCount" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p id="pendingTasksCount" class="stat-value text-warning">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p id="completedTasksCount" class="stat-value text-success">0</p>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+            </div>
+            <div class="filters">
+                <select id="filterStatus">
+                    <option value="">All Statuses</option>
+                    <option value="PENDING">Pending</option>
+                    <option value="COMPLETED">Completed</option>
+                </select>
+                <select id="filterPriority">
+                    <option value="">All Priorities</option>
+                    <option value="LOW">Low</option>
+                    <option value="MEDIUM">Medium</option>
+                    <option value="HIGH">High</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="task-list" id="taskList">
+            <!-- Tasks will be rendered here dynamically -->
+            <div class="loading">Loading tasks...</div>
+        </div>
+    </main>
+
+    <!-- Create/Edit Task Modal -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Create Task</h2>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="input-group">
+                    <label for="taskTitle">Title</label>
+                    <input type="text" id="taskTitle" required>
+                </div>
+                <div class="input-group">
+                    <label for="taskDesc">Description</label>
+                    <textarea id="taskDesc" rows="3"></textarea>
+                </div>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="taskDeadline">Deadline</label>
+                        <input type="datetime-local" id="taskDeadline" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority" required>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="statusGroup" style="display: none;">
+                        <label for="taskStatus">Status</label>
+                        <select id="taskStatus">
+                            <option value="PENDING">Pending</option>
+                            <option value="COMPLETED">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="closeModalBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
